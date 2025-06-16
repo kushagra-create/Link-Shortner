@@ -2,7 +2,7 @@ package org.jana.urlshortnersb.security;
 
 import lombok.AllArgsConstructor;
 import org.jana.urlshortnersb.security.jwt.JwtAuthenticationFilter;
-import org.jana.urlshortnersb.service.UserDatailsServiceImpl;
+import org.jana.urlshortnersb.service.UserDetailsServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -29,7 +29,7 @@ import java.util.Arrays;
 @AllArgsConstructor
 public class WebSecurityConfig {
 
-    private UserDatailsServiceImpl userDetailsService;
+    private UserDetailsServiceImpl userDetailsService;
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
