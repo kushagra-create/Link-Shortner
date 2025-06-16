@@ -3,6 +3,7 @@ package org.jana.urlshortnersb.security;
 import lombok.AllArgsConstructor;
 import org.jana.urlshortnersb.security.jwt.JwtAuthenticationFilter;
 import org.jana.urlshortnersb.service.UserDetailsServiceImpl;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,19 +23,31 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@AllArgsConstructor
 public class WebSecurityConfig {
 
-    private UserDetailsServiceImpl userDetailsService;
+    private final UserDetailsServiceImpl userDetailsService;
+
+    @Value("${frontend.url:http://localhost:5173}")
+    private String frontendUrl;
+
+    public WebSecurityConfig(UserDetailsServiceImpl userDetailsService) {
+        this.userDetailsService = userDetailsService;
+    }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173", "http://localhost:5177"));
+        // Support multiple origins from env variable (comma-separated)
+        List<String> allowedOrigins = Arrays.asList(frontendUrl.split(","));
+        allowedOrigins = new java.util.ArrayList<>(allowedOrigins);
+        allowedOrigins.add("http://localhost:5173"); // keep local dev
+        allowedOrigins.add("https://linkbeer.netlify.app"); // always allow prod frontend
+        configuration.setAllowedOrigins(allowedOrigins);
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT","PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
         configuration.setAllowCredentials(true);
