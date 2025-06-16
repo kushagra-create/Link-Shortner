@@ -173,6 +173,7 @@
                     </execution>
                 </executions>
                 <configuration>
+                <skip>true</skip>
                     <dotGitDirectory>${project.basedir}/.git</dotGitDirectory>
                     <dateFormat>yyyy-MM-dd'T'HH:mm:ssZ</dateFormat>
                     <generateGitPropertiesFile>true</generateGitPropertiesFile>
