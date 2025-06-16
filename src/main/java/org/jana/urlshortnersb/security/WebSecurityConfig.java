@@ -32,7 +32,7 @@ public class WebSecurityConfig {
 
     private final UserDetailsServiceImpl userDetailsService;
 
-    @Value("${frontend.url:http://localhost:5173}")
+    @Value("${frontend.url}")
     private String frontendUrl;
 
     public WebSecurityConfig(UserDetailsServiceImpl userDetailsService) {
@@ -45,8 +45,8 @@ public class WebSecurityConfig {
         // Support multiple origins from env variable (comma-separated)
         List<String> allowedOrigins = Arrays.asList(frontendUrl.split(","));
         allowedOrigins = new java.util.ArrayList<>(allowedOrigins);
-        allowedOrigins.add("http://localhost:5173"); // keep local dev
-        allowedOrigins.add("https://linkbeer.netlify.app"); // always allow prod frontend
+        // allowedOrigins.add("http://localhost:5173"); // keep local dev
+        // allowedOrigins.add("https://linkbeer.netlify.app"); // always allow prod frontend
         configuration.setAllowedOrigins(allowedOrigins);
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT","PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
