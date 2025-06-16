@@ -11,6 +11,7 @@ import org.jana.urlshortnersb.exceptions.BlockedUrlException;
 import org.jana.urlshortnersb.repository.ClickEventRepository;
 import org.jana.urlshortnersb.repository.UrlMappingRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class UrlMappingService {
 
     private final UrlSafetyService urlSafetyService;
