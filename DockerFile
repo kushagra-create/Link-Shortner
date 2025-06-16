@@ -1,0 +1,41 @@
+# Stage 1: Build
+FROM eclipse-temurin:21-jdk AS builder
+
+WORKDIR /app
+
+# 1. Copy only dependency files first (better caching)
+COPY pom.xml .
+COPY .mvn .mvn
+COPY mvnw .
+
+# 2. Download dependencies (cached unless pom.xml changes)
+RUN ./mvnw dependency:go-offline
+
+# 3. Copy source code
+COPY src src
+
+# 4. Build (creates JAR in /app/target)
+RUN ./mvnw clean package -DskipTests -Dgit-commit-id.skip=true
+
+# Stage 2: Runtime
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+
+# Copy JAR with a fixed name
+COPY --from=builder /app/target/*.jar app.jar
+
+# Security settings
+RUN addgroup --system spring && adduser --system --ingroup spring spring
+USER spring:spring
+
+EXPOSE 8080
+
+# JVM tuning
+ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75"
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost:8080/actuator/health || exit 1
+
+ENTRYPOINT ["sh", "-c", "java ${JAVA_OPTS} -jar app.jar"]

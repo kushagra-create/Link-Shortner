@@ -1,0 +1,21 @@
+# Ignore Git files
+.git
+.gitignore
+
+# Ignore Maven build output
+target/
+
+# Ignore IDE files
+.idea
+*.iml
+.vscode
+
+# Ignore logs
+logs/
+
+# Ignore local configuration files
+.env
+.env.prod
+
+# Ignore test resources
+src/test/
