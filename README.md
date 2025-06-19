@@ -20,28 +20,8 @@ Spring Boot-based URL shortening service with authentication, analytics, and sec
 - Caffeine caching
 
 ### Architecture Diagram
-```mermaid
-graph TD
-    A[Client] -->|POST /shorten| B(UrlMappingController)
-    A -->|GET /{shortUrl}| C(RedirectController)
-    A -->|Authentication| D(AuthController)
-    
-    B --> E[UrlMappingService]
-    C --> E
-    D --> F[UserService]
-    
-    E --> G[Database]
-    F --> G
-    
-    subgraph Security
-        H[RateLimitingFilter]
-        I[BlocklistService]
-        J[UrlSafetyService]
-    end
-    
-    B --> Security
-    C --> Security
-```
+![image](https://github.com/user-attachments/assets/d0adafc5-37f9-45d7-9fc3-db2022d81dc0)
+
 
 ## 2. Core Functionality
 
