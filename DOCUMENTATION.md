@@ -23,7 +23,7 @@ Spring Boot-based URL shortening service with authentication, analytics, and sec
 ```mermaid
 graph TD
     A[Client] -->|POST /shorten| B(UrlMappingController)
-    A -->|GET /{shortUrl}| C(RedirectController)
+    A -->|"GET /{shortUrl}"| C(RedirectController)
     A -->|Authentication| D(AuthController)
     
     B --> E[UrlMappingService]
